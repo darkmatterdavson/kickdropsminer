@@ -13,6 +13,7 @@ COPY main.py ./
 COPY kdm/ ./kdm/
 COPY web/ ./web/
 COPY lang/ ./lang/
+COPY helper/ ./helper/
 
 RUN mkdir -p /app/data && chmod 700 /app/data
 

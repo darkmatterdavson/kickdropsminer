@@ -16,6 +16,21 @@
     <section id="twitch-login-screen" class="container browser-login-screen kick-login-screen" aria-labelledby="twitch-login-title" hidden>
         <h1 id="twitch-login-title">Sign in to Kick</h1>
         <p id="twitch-login-instructions">Log in on kick.com, open DevTools (F12) → Application → Cookies → https://kick.com and copy the value of the session_token cookie.</p>
+        <div id="kick-helper-panel" class="kick-helper-panel">
+            <h2 id="kick-helper-heading">Easiest: sign in with the Windows helper</h2>
+            <p id="kick-helper-steps" class="help-text"></p>
+            <div class="browser-login-actions">
+                <button id="kick-helper-start" type="button" class="action-button">Get login code</button>
+                <a id="kick-helper-download" class="action-button" href="/api/helper/download" download="KickLogin.bat" hidden>Download KickLogin.bat</a>
+            </div>
+            <div id="kick-helper-code-box" class="kick-helper-code-box" hidden>
+                <span id="kick-helper-code-label"></span>
+                <strong id="kick-helper-code" class="kick-helper-code"></strong>
+                <span id="kick-helper-timer" role="timer"></span>
+            </div>
+            <p id="kick-helper-error" role="status" aria-live="polite"></p>
+        </div>
+        <h2 id="kick-manual-heading" class="kick-manual-heading">Or paste a cookie manually</h2>
         <form id="kick-login-form" class="kick-login-form">
             <label id="kick-cookie-label" for="kick-cookie-input">session_token / cookies</label>
             <textarea id="kick-cookie-input" rows="5" spellcheck="false" autocomplete="off"></textarea>

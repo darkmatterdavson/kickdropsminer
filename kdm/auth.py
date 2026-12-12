@@ -160,8 +160,7 @@ class AuthMiddleware:
 
     PUBLIC = {"/login", "/healthz", "/api/auth/status", "/api/auth/login",
               "/static/auth.js", "/static/auth.css", "/static/styles.css", "/static/favicon.png", "/static/favicon.svg"}
-    HELPER_NATIVE = frozenset({("POST", "/api/helper/connect"), ("POST", "/api/helper/session"),
-                              ("GET", "/api/helper/result")})
+    HELPER_NATIVE = frozenset({("POST", "/api/helper/session")})
 
     def __init__(self, app: ASGIApp, auth: WebAuth):
         self.app, self.auth = app, auth

@@ -6,6 +6,9 @@ class KickLoginPanel {
         this.error = '';
         this.el('kick-login-form').addEventListener('submit', e => { e.preventDefault(); this.submit(); });
         this.el('twitch-logout').addEventListener('click', () => this.logout());
+        this.el('kick-helper-start').addEventListener('click', () => this.startHelper());
+        this.helperEnds = 0;
+        this.helperTimer = null;
         this.render();
     }
 
@@ -38,6 +41,12 @@ class KickLoginPanel {
         set('twitch-login-instructions', t.instructions);
         set('kick-cookie-label', t.cookie_label);
         set('kick-login-submit', t.sign_in);
+        set('kick-helper-heading', t.helper_heading);
+        set('kick-helper-start', t.helper_get_code);
+        set('kick-helper-steps', t.helper_steps);
+        set('kick-helper-code-label', t.helper_code_label);
+        set('kick-helper-download', t.helper_download_windows);
+        set('kick-manual-heading', t.helper_manual);
         set('twitch-logout', t.logout);
         set('twitch-logout-help', t.logout_help);
         this.el('kick-token-hint').textContent = t.token_hint || '';
@@ -58,6 +67,39 @@ class KickLoginPanel {
         const renewal = this.el('twitch-renewal-status');
         renewal.textContent = normal ? (t.renewal_ready || '') : '';
         renewal.title = renewal.textContent;
+    }
+
+    async startHelper() {
+        const t = this.t();
+        this.el('kick-helper-error').textContent = '';
+        try {
+            const response = await fetch('/api/helper/enable', { method: 'POST' });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            this.el('kick-helper-code').textContent = data.code;
+            this.helperEnds = Date.now() + data.expires_in * 1000;
+            this.el('kick-helper-code-box').hidden = false;
+            this.el('kick-helper-download').hidden = false;
+            clearInterval(this.helperTimer);
+            this.helperTimer = setInterval(() => this.tickHelper(), 1000);
+            this.tickHelper();
+        } catch (_) {
+            this.el('kick-helper-error').textContent = t.helper_code_error || 'Could not create a login code.';
+        }
+    }
+
+    tickHelper() {
+        const t = this.t();
+        const left = Math.max(0, Math.round((this.helperEnds - Date.now()) / 1000));
+        if (left === 0) {
+            clearInterval(this.helperTimer);
+            this.el('kick-helper-code-box').hidden = true;
+            this.el('kick-helper-download').hidden = true;
+            this.el('kick-helper-error').textContent = t.helper_code_expired || 'The code expired. Get a new one.';
+            return;
+        }
+        const time = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+        this.el('kick-helper-timer').textContent = (t.helper_expires_in || 'Expires in {time}').replace('{time}', time);
     }
 
     async submit() {

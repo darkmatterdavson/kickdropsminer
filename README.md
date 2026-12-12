@@ -41,6 +41,18 @@ Requires Python 3.11+.
 
 ## Signing in
 
+### Windows login helper (recommended)
+
+Works without logging you out of your everyday browser, and needs nothing installed besides Chrome or Edge.
+
+1. On the sign in screen click **Get login code** (the code is valid for 10 minutes).
+2. Click **Download KickLogin.bat** and double-click it on a Windows PC.
+3. Enter the dashboard address (pre-filled) and the code, then log in to Kick in the window that opens.
+
+The helper uses its own temporary browser profile, so it is a separate session from your normal browser. It sends the login to the miner, closes its window and deletes the profile. If Windows SmartScreen warns about the file, choose *More info → Run anyway*; the file is plain text you can read first. Dashboard password users need no extra step: the code is only offered to a logged-in dashboard.
+
+### Paste a cookie manually
+
 1. Log in on kick.com in your browser.
 2. Open DevTools (F12) → Application → Cookies → `https://kick.com` and copy the `session_token` cookie value.
 3. Paste it on the sign in screen.

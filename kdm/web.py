@@ -19,6 +19,7 @@ from pydantic import BaseModel, StrictBool
 
 from . import config
 from .auth import AuthAPI, AuthMiddleware, AuthSocketServer, WebAuth
+from .helper import HelperAPI
 from .i18n import _
 from .kick import AuthError, KickError, parse_cookie_input
 from .miner import Miner
@@ -396,6 +397,9 @@ async def api_history_clear():
 
 
 # ---------------------------------------------------------------------------- Kick session
+app.include_router(HelperAPI(web_auth, M).router)
+
+
 @app.get("/api/session")
 async def api_session():
     return M().session_status()

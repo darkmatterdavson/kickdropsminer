@@ -2808,3 +2808,11 @@ header h1 {
 
 .footer-links { display: flex; align-items: center; gap: 16px; }
 .footer-fork { color: var(--text-secondary); }
+
+/* Kick login helper panel */
+.kick-helper-panel { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-panel); }
+.kick-helper-panel h2, .kick-manual-heading { font-size: 16px; margin: 0 0 6px; }
+.kick-manual-heading { margin-top: 22px; }
+.kick-helper-code-box { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-top: 12px; }
+.kick-helper-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 28px; letter-spacing: 0.12em; }
+a.action-button { display: inline-block; text-decoration: none; }

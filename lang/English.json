@@ -380,6 +380,15 @@
       "helper_macos_arm": "macOS (Apple silicon)",
       "helper_macos_intel": "macOS (Intel)",
       "helper_access_help": "The first helper to connect is accepted. Returning to the embedded browser closes helper access.",
+      "helper_heading": "Easiest: sign in with the Windows helper",
+      "helper_get_code": "Get login code",
+      "helper_steps": "1. Download and double-click the helper on a Windows PC with Chrome or Edge. 2. Enter this dashboard's address and the code below. 3. Log in to Kick in the window that opens. It uses its own temporary browser profile, so your normal browser stays logged in.",
+      "helper_code_label": "Login code",
+      "helper_download_windows": "Download KickLogin.bat",
+      "helper_expires_in": "Expires in {time}",
+      "helper_code_expired": "The code expired. Get a new one.",
+      "helper_code_error": "Could not create a login code.",
+      "helper_manual": "Or paste a cookie manually",
       "cookie_label": "session_token / cookies",
       "token_hint": "The token is stored only in data/session.json. Do not log out on kick.com in that browser, or the token stops working."
     }
